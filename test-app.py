@@ -25,7 +25,7 @@ Create a python virtual environment and install pytest:
 
 ```bash
 python -m venv venv
-source venv/bin/activate  # On Windows use `venv\Scripts\activate`
+source venv/bin/activate  # On Windows use `venv\\Scripts\\activate`
 python3 -m venv test-env
 source test-env/bin/activate
 pip install pytest
