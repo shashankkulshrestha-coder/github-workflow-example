@@ -11,5 +11,3 @@ jobs:
     steps:
       - name: Simulate Long Task
         run: sleep 600
-
-
