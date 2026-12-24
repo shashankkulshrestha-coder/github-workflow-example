@@ -30,4 +30,8 @@ python3 -m venv test-env
 source test-env/bin/activate
 pip install pytest
 ```
+
+Link for reference: https://copilot.cloud.microsoft/chat/share/eyJzaGFyZUlkIjoiOGM5NjNlNzUtNDRhNi00OWY0LThmZTUtYTRlN2NiMWNjYTVkIiwiY29udmVyc2F0aW9uSWQiOiI0OGRkMzk1Yi1mMDNhLTQ4MmMtOWQ3ZS1iNmI1ODA0MTYxNmMifQ%3D%3D
+Link for resuable github workflows: https://copilot.cloud.microsoft/chat/share/eyJzaGFyZUlkIjoiOGM5NjNlNzUtNDRhNi00OWY0LThmZTUtYTRlN2NiMWNjYTVkIiwiY29udmVyc2F0aW9uSWQiOiI0OGRkMzk1Yi1mMDNhLTQ4MmMtOWQ3ZS1iNmI1ODA0MTYxNmMifQ%3D%3D
+
 """

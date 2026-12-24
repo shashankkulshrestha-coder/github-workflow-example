@@ -1,0 +1,198 @@
+name: Publish Release
+
+on:
+  release:
+    types:
+      - published
+
+jobs:
+  publish-npm:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Publish to npm
+        run: |
+          echo "Publishing version ${{ github.event.release.tag_name }} to npm..."
+          echo "Release notes: ${{ github.event.release.body }}"
+
+# Step 1: Go to your GitHub repo → "Releases" section
+# Step 2: Click "Create a new release"
+# Step 3: Enter tag version (e.g., v1.0.0)
+# Step 4: Write release notes
+# Step 5: Click "Publish release"
+# Step 6: The workflow automatically fires and publishes your package!
+
+# Explaination
+# I’ll read the complete workflow so the explanation includes the truncated lines accurately.
+
+# Read 
+# Completed with input: {
+#   "path": "C:\\Users\\ShashankKulshrestha\\OneDrive - EPAM\\EPAM-docs\\Openstack-wiz\\github-actions\\github-actions-practice\\github-workflow-example\\.github\\workflows\\publish-release-example1.yml"
+# }
+
+## What this workflow does
+
+# This GitHub Actions workflow runs whenever a GitHub release is published. It currently only prints the release version and notes; it does not actually publish anything to npm.
+
+# The workflow file is `publish-release-example1.yml`.
+
+### Line-by-line explanation
+
+# ```yaml
+# name: Publish Release
+# ```
+
+# Sets the workflow name shown in the GitHub Actions interface.
+
+# ```yaml
+# on:
+# ```
+
+# Defines the events that can start this workflow.
+
+# ```yaml
+#   release:
+# ```
+
+# Starts the workflow when a GitHub release event occurs.
+
+# ```yaml
+#     types:
+# ```
+
+# Lists the specific release actions that should trigger the workflow.
+
+# ```yaml
+#       - published
+# ```
+
+# The workflow runs only after a release is published.
+
+# Draft releases, prerelease creation, and other release actions do not trigger it.
+
+# ```yaml
+# jobs:
+# ```
+
+# Begins the section containing the tasks to execute.
+
+# ```yaml
+#   publish-npm:
+# ```
+
+# Defines a job named `publish-npm`.
+
+# ```yaml
+#     runs-on: ubuntu-22.04
+# ```
+
+# GitHub creates an Ubuntu 22.04 virtual machine for this job.
+
+# ```yaml
+#     steps:
+# ```
+
+# Lists the operations that run inside the job, in order.
+
+# ```yaml
+#       - name: Checkout repository
+# ```
+
+# Adds a descriptive name for the first step.
+
+# ```yaml
+#         uses: actions/checkout@v4
+# ```
+
+# Uses GitHub's official checkout action to download the repository contents into the runner.
+
+# ```yaml
+#       - name: Set up Node.js
+# ```
+
+# Names the second step.
+
+# ```yaml
+#         uses: actions/setup-node@v3
+# ```
+
+# Uses GitHub's official Node.js setup action.
+
+# ```yaml
+#         with:
+# ```
+
+# Provides configuration for the setup action.
+
+# ```yaml
+#           node-version: '18'
+# ```
+
+# Installs Node.js 18 on the runner and makes it available in the job.
+
+# ```yaml
+#       - name: Publish to npm
+# ```
+
+# Names the final step. Its name suggests publishing, although the current commands only print messages.
+
+# ```yaml
+#         run: |
+# ```
+
+# Executes the following shell commands inside the runner.
+
+# ```yaml
+#           echo "Publishing version ${{ github.event.release.tag_name }} to npm..."
+# ```
+
+# Displays a publishing message.
+
+# - `${{ ... }}` evaluates a GitHub Actions expression.
+# - `github.event.release.tag_name` contains the release tag, such as `v1.0.0`.
+
+# For a release tagged `v1.0.0`, the output is:
+
+# ```text
+# Publishing version v1.0.0 to npm...
+# ```
+
+# ```yaml
+#           echo "Release notes: ${{ github.event.release.body }}"
+# ```
+
+# Displays the text written as the release description.
+
+# - `github.event.release.body` contains the release notes.
+
+# ### Workflow sequence
+
+# 1. A release is published on GitHub.
+# 2. GitHub starts the `publish-npm` job on Ubuntu 22.04.
+# 3. The repository is downloaded.
+# 4. Node.js 18 is installed.
+# 5. The workflow prints the release tag and release notes.
+
+# ### Important note
+
+# This workflow does **not** currently publish an npm package. A real npm publication would normally require npm credentials and a command such as:
+
+# ```yaml
+# - run: npm publish
+#   env:
+#     NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+# ```
+
+# The setup step would also typically include:
+
+# ```yaml
+# registry-url: 'https://registry.npmjs.org'
+#```
