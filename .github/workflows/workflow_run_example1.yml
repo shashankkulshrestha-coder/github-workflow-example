@@ -1,0 +1,17 @@
+name: Notify
+
+on: 
+  workflow_run: 
+    workflows: ["Build"]
+    types: [completed]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send notification
+        run: |
+          echo "Build workflow completed..."
+          echo "Status: ${{ github.event.workflow_run.conclusion }}"
+  
