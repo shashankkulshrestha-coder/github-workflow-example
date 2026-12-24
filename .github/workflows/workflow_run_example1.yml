@@ -13,5 +13,5 @@ jobs:
       - name: Send notification
         run: |
           echo "Build workflow completed..."
-          echo "Status: ${{ github.event.workflow_run.conclusion }}
+          echo "Status: ${{ github.event.workflow_run.conclusion }}"
   
